@@ -1,0 +1,3 @@
+allowBuilds:
+    chromedriver: false
+    core-js: false

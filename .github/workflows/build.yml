@@ -30,16 +30,33 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          cache: "npm"
-          cache-dependency-path: "**/package-lock.json"
-          node-version: "24.15.0"
+          node-version-file: ".nvmrc"
 
-      - name: Clean install dependencies and build
+      # Corepack must be enabled after setup-node so the pinned pnpm (packageManager) is not shadowed.
+      - name: Set up pnpm via Corepack
+        run: |
+          corepack enable
+          corepack prepare --activate
+
+      - name: Get pnpm store path
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml', 'api/pnpm-lock.yaml', 'client/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies and build
         env:
+          CI: "true"
           TEST_WEB_HOST: "https://localhost"
         run: |
-          npm ci
-          npm run build
+          pnpm install --frozen-lockfile
+          pnpm run build
 
       - name: Upload build as artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -48,10 +65,10 @@ jobs:
           name: build-files
           path: |
             api/build
-            api/package-lock.json
+            api/pnpm-lock.yaml
             api/package.json
             client/build
-            client/package-lock.json
+            client/pnpm-lock.yaml
             client/package.json
-            package-lock.json
+            pnpm-lock.yaml
             package.json

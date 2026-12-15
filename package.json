@@ -12,21 +12,21 @@
   },
   "private": true,
   "scripts": {
-    "build:api": "cd api && npm run build",
-    "build:client": "cd client && npm run build",
-    "build:watch": "(cd client && npm run build:watch) & (cd api && npm run start:watch)",
-    "build": "(npm run build:api) && (npm run build:client)",
-    "ci:api": "cd api && npm ci",
-    "ci:client": "cd client && npm ci",
+    "build:api": "pnpm --dir api run build",
+    "build:client": "pnpm --dir client run build",
+    "build:watch": "(pnpm --dir client run build:watch) & (pnpm --dir api run start:watch)",
+    "build": "(pnpm run build:api) && (pnpm run build:client)",
+    "ci:api": "pnpm --dir api install --frozen-lockfile",
+    "ci:client": "pnpm --dir client install --frozen-lockfile",
     "lint": "prettier --check .",
-    "postinstall": "(npm run ci:api) && (npm run ci:client)",
+    "postinstall": "(pnpm run ci:api) && (pnpm run ci:client)",
     "prepare": "husky",
     "prettier": "prettier --write .",
-    "serve-client": "cd client && npm run serve",
+    "serve-client": "pnpm --dir client run serve",
     "spellcheck": "cspell lint \"**/*.md{x,}\"",
-    "typecheck:api": "cd api && npm run typecheck",
-    "typecheck:client": "cd client && npm run typecheck",
-    "typecheck": "(npm run typecheck:api) && (npm run typecheck:client)"
+    "typecheck:api": "pnpm --dir api run typecheck",
+    "typecheck:client": "pnpm --dir client run typecheck",
+    "typecheck": "(pnpm run typecheck:api) && (pnpm run typecheck:client)"
   },
   "devDependencies": {
     "@axe-core/cli": "4.14.0",
@@ -82,7 +82,7 @@
     ]
   },
   "engines": {
-    "node": "24.15.x",
-    "npm": "~11.14.0"
-  }
+    "node": "24.15.x"
+  },
+  "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0"
 }
