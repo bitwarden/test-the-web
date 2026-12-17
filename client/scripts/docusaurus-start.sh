@@ -13,4 +13,4 @@ SSL_CRT_FILE=$ROOT_DIR/api/$SSL_CERT
 SSL_KEY_FILE=$ROOT_DIR/api/$SSL_KEY
 set +o allexport
 
-npm run docusaurus start
+pnpm run docusaurus start

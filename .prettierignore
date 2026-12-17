@@ -10,3 +10,6 @@ node_modules
 # {/* prettier-ignore */} before the problematic area, or add *.mdx to your
 # .prettierignore, until Prettier has proper support for MDX v3."
 *.mdx
+
+# Lockfiles
+pnpm-lock.yaml
