@@ -43,6 +43,7 @@ With the aforementioned goals and intent in mind, patterns should:
 - clone the repo to your desired environment
 - build and run with Node/pnpm (pnpm is pinned via the `packageManager` field and installed with [Corepack](https://github.com/nodejs/corepack)):
   - `corepack enable && pnpm install --frozen-lockfile && pnpm run build:watch`
+  - dependency build scripts are blocked by default; to run `pnpm --dir client run lint:a11y`, first run `pnpm approve-builds` in `client/` to allow `chromedriver` (don't commit the resulting change)
 - go to `http://localhost`
 - start testing!
 
