@@ -9,6 +9,3 @@ allowBuilds:
     # From @axe-core/cli. Not needed for install or build. Run `pnpm approve-builds`
     # locally if you need the chromedriver binary.
     chromedriver: false
-
-# Only install versions published at least 7 days ago.
-minimumReleaseAge: 10080
