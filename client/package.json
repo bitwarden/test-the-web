@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "axe": "axe",
-    "build:watch": "nodemon -x 'npm run build'",
+    "build:watch": "nodemon -x 'pnpm run build'",
     "build": "rimraf -rf build && docusaurus build",
     "clear": "docusaurus clear",
     "deploy": "docusaurus deploy",
@@ -19,7 +19,9 @@
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",
+    "@docusaurus/plugin-content-docs": "3.10.1",
     "@docusaurus/preset-classic": "3.10.1",
+    "@docusaurus/theme-common": "3.10.1",
     "@material/web": "2.5.0",
     "@mdx-js/react": "3.1.1",
     "clsx": "2.1.1",
@@ -36,7 +38,10 @@
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@types/react": "19.3.0",
-    "mui-one-time-password-input": "7.0.0"
+    "mui-one-time-password-input": "7.0.0",
+    "nodemon": "3.1.10",
+    "rimraf": "6.1.2",
+    "typescript": "6.0.2"
   },
   "browserslist": {
     "production": [
@@ -66,5 +71,6 @@
     ],
     "verbose": true,
     "ext": "js,jsx,json,ts,tsx,md,mdx,css"
-  }
+  },
+  "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0"
 }

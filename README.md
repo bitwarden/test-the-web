@@ -35,13 +35,15 @@ With the aforementioned goals and intent in mind, patterns should:
 
 - [git](https://git-scm.com/downloads)
 - [node](https://nodejs.org/en)
+- [Corepack](https://github.com/nodejs/corepack#readme) (bundled with Node through v24; on Node 25+ install separately with `npm i -g corepack`)
 - [NVM](https://github.com/nvm-sh/nvm#installing-and-updating) (optional, if not using nvm; manually manage your node version to `.nvmrc`)
 
 ## Quick-start
 
 - clone the repo to your desired environment
-- build and run with Node/npm:
-  - `npm ci && npm run build:watch`
+- build and run with Node/pnpm (pnpm is pinned via the `packageManager` field and installed with [Corepack](https://github.com/nodejs/corepack)):
+  - `corepack enable && pnpm install --frozen-lockfile && pnpm run build:watch`
+  - dependency build scripts are blocked by default; to run `pnpm --dir client run lint:a11y`, first run `pnpm approve-builds` in `client/` to allow `chromedriver` (don't commit the resulting change)
 - go to `http://localhost`
 - start testing!
 

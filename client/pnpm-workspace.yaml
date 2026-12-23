@@ -1,0 +1,14 @@
+# Settings-only file for the client project. Do not add a `packages:` field.
+#
+# Dependency build scripts are denied by default. Entries set to `false` are
+# explicit denials, which pnpm needs so the install doesn't fail on unreviewed
+# build scripts.
+allowBuilds:
+    # From @axe-core/cli. Needed only for `pnpm run lint:a11y`. To use it, run
+    # `pnpm approve-builds` in `client/` locally and don't commit the change.
+    chromedriver: false
+    # Its postinstall script only prints a funding message.
+    core-js: false
+
+# Only install versions published at least 7 days ago.
+minimumReleaseAge: 10080

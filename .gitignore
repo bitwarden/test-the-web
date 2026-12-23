@@ -7,7 +7,7 @@ build
 
 # Misc
 --write
-npm-debug.log*
+pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 axe-a11y-report.json
@@ -38,4 +38,4 @@ ssl.key
 
 # Node
 node_modules
-npm-debug.log
+pnpm-debug.log
